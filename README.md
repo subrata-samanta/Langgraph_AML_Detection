@@ -1,6 +1,8 @@
-# 🔍 AML Detection System using LangGraph
+# Anti-money laundering (AML) detection with LangGraph and LLMs
 
-A sophisticated Anti-Money Laundering (AML) detection system built using the LangGraph framework. This tool leverages graph-based analysis to identify suspicious financial patterns and potential money laundering activities.
+A LangGraph workflow that screens a transaction for money-laundering risk. It checks geography, behaviour (including structuring), crypto activity, sanctions and politically exposed persons, reads the documents with an LLM, then scores the case and routes it to a suspicious activity report (SAR) or human review. The repo has nine sample cases to run it on. The country, sanctions and PEP lists are small hard-coded examples, so treat this as a learning project and not a compliance tool.
+
+The article behind this repo: [Decoding money laundering: LangGraph's multi-agent blueprint](https://pub.towardsai.net/decoding-money-laundering-langgraphs-multi-agent-blueprint-699e4b541083) (Towards AI).
 
 ## 🏗️ System Architecture
 
@@ -8,7 +10,7 @@ A sophisticated Anti-Money Laundering (AML) detection system built using the Lan
 
 The system implements a state-based graph workflow with these key components:
 
-- 📊 **State Management**: [`AMLState`](aml.py) class handling transaction data and analysis results
+- 📊 **State Management**: [`AMLState`](aml_langgraph.py) class handling transaction data and analysis results
 - 🎯 **Risk Assessment Nodes**:
   - 📄 Document Analysis
   - 🌍 Geographic Risk Assessment
@@ -40,9 +42,11 @@ The system implements a state-based graph workflow with these key components:
 
 ## 🛠️ Setup
 
-1. Install dependencies:
+1. Clone the repo and install dependencies:
 ```sh
-pip install langgraph langchain-groq
+git clone https://github.com/subrata-samanta/Langgraph_AML_Detection.git
+cd Langgraph_AML_Detection
+pip install -r requirements.txt
 ```
 
 2. Set environment variables:
@@ -89,7 +93,7 @@ Customize risk parameters:
 - 🕸️ Darknet identifiers
 - 📊 Risk scoring weights
 
-Edit in the [configuration section](aml.py).
+Edit in the [configuration section](aml_langgraph.py).
 
 ## 📊 Output
 
@@ -112,3 +116,9 @@ Generated analysis includes:
 ## 📄 License
 
 MIT License
+
+## Related projects
+
+- [Portfolio-Management-LangGraph](https://github.com/subrata-samanta/Portfolio-Management-LangGraph): portfolio optimisation workflow with LangGraph, FRED data and Neo4j
+- [Adaptive-RAG](https://github.com/subrata-samanta/Adaptive-RAG): LangGraph agent that routes each question to a vector store or web search
+- [Chatbot-NeMo-Guardrails](https://github.com/subrata-samanta/Chatbot-NeMo-Guardrails): banking assistant with NeMo Guardrails on Azure OpenAI
